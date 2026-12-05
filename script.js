@@ -1,721 +1,410 @@
-// ============================================================
-// PREMIUM PORTFOLIO - SCRIPT.JS
-// Interactive Features | 400+ Lines
-// ============================================================
+import React, { useState, useEffect } from 'react';
+import './App.css';
 
-document.addEventListener('DOMContentLoaded', function() {
-  'use strict';
-
-  // ============================================================
-  // 1. GREETING WIDGET - Interactive Message System
-  // ============================================================
-  const greetBtn = document.getElementById('greetBtn');
-  const factBtn = document.getElementById('factBtn');
-  const resetBtn = document.getElementById('resetBtn');
-  const greetingEl = document.getElementById('greetingMessage');
-
-  // Message collections with emojis
-  const greetings = [
-    '✨ Click the button to interact',
-    '👋 Hi, I\'m Balaji — IT student & developer',
-    '🌟 Passionate about building smart solutions',
-    '🚀 Ready to learn & contribute to real-world projects',
-    '💡 Java · Python · SQL · Web Development',
-    '🎯 Problem solver & team player',
-    '📚 Continuous learner & tech enthusiast',
-    '🏆 CGPA 7.90 · Pursuing excellence',
-    '💻 Building the future with code',
-    '🌈 Creating innovative solutions everyday'
-  ];
-
-  const funFacts = [
-    '💡 I built a Smart Traffic Signal System using IoT',
-    '🌐 Completed Web Development Internship with React',
-    '📊 Scored 75% in HSC with distinction',
-    '🎨 UI/UX Design certified by IBM',
-    '🤖 AI & Customer Engagement certified',
-    '💻 Proficient in Java, Python, and SQL',
-    '📱 Interested in IoT and Automation projects',
-    '🎯 Problem-solving is my superpower',
-    '🏅 Participated in Learnathon 2024',
-    '🌟 Passionate about Full Stack Development'
-  ];
-
-  let greetingIndex = 0;
-  let factIndex = 0;
-  let isFactMode = false;
-  let isGreetingMode = false;
-
-  // ============================================================
-  // 2. MESSAGE DISPLAY FUNCTIONS
-  // ============================================================
-  function setGreetingMessage(text, type = 'default') {
-    greetingEl.textContent = text;
-    greetingEl.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-    
-    if (type === 'greeting') {
-      greetingEl.style.background = 'linear-gradient(135deg, rgba(120, 80, 255, 0.2), rgba(167, 139, 250, 0.1))';
-      greetingEl.style.padding = '0.5rem 1.5rem';
-      greetingEl.style.borderRadius = '60px';
-      greetingEl.style.border = '2px solid rgba(120, 80, 255, 0.3)';
-      greetingEl.style.boxShadow = '0 4px 20px rgba(120, 80, 255, 0.15), inset 0 0 60px rgba(120, 80, 255, 0.05)';
-      greetingEl.style.color = '#ffffff';
-      greetingEl.style.fontWeight = '600';
-      greetingEl.style.textShadow = '0 0 20px rgba(120, 80, 255, 0.2)';
-    } else if (type === 'fact') {
-      greetingEl.style.background = 'linear-gradient(135deg, rgba(245, 179, 66, 0.2), rgba(251, 191, 36, 0.1))';
-      greetingEl.style.padding = '0.5rem 1.5rem';
-      greetingEl.style.borderRadius = '60px';
-      greetingEl.style.border = '2px solid rgba(245, 179, 66, 0.3)';
-      greetingEl.style.boxShadow = '0 4px 20px rgba(245, 179, 66, 0.15), inset 0 0 60px rgba(245, 179, 66, 0.05)';
-      greetingEl.style.color = '#ffffff';
-      greetingEl.style.fontWeight = '600';
-      greetingEl.style.textShadow = '0 0 20px rgba(245, 179, 66, 0.2)';
-    } else {
-      greetingEl.style.background = 'rgba(255, 255, 255, 0.05)';
-      greetingEl.style.padding = '0.5rem 1.2rem';
-      greetingEl.style.borderRadius = '60px';
-      greetingEl.style.border = '1px solid rgba(255, 255, 255, 0.1)';
-      greetingEl.style.boxShadow = 'none';
-      greetingEl.style.fontWeight = '500';
-      greetingEl.style.color = 'rgba(255, 255, 255, 0.8)';
-      greetingEl.style.textShadow = 'none';
-    }
+const PROJECTS_DATA = [
+  {
+    id: 1,
+    title: 'FinTech AI Analytics Dashboard',
+    category: 'Full-Stack',
+    banner: 'FINTECH // REAL-TIME AI',
+    description: 'நிறுவனங்களின் நிதி பரிவர்த்தனைகளை நேரலையில் கண்காணித்து AI மூலம் பகுப்பாய்வு செய்யும் பிரீமியம் டேஷ்போர்டு.',
+    tech: ['React', 'Node.js', 'Express', 'Chart.js', 'WebSockets'],
+    liveUrl: '#',
+    repoUrl: '#'
+  },
+  {
+    id: 2,
+    title: 'NextGen E-Commerce Platform',
+    category: 'Full-Stack',
+    banner: 'LUXURY COMMERCE ENGINE',
+    description: 'Stripe பேமெண்ட் வசதி, இன்வென்டரி மேனேஜ்மென்ட் மற்றும் அதிவேக சர்ச் கொண்ட முழுமையான ஆன்லைன் ஷாப்பிங் தளம்.',
+    tech: ['React', 'Node.js', 'REST API', 'Stripe', 'CSS Grid'],
+    liveUrl: '#',
+    repoUrl: '#'
+  },
+  {
+    id: 3,
+    title: 'Cloud Task & Team Orchestrator',
+    category: 'Frontend',
+    banner: 'KANBAN WORKSPACE PRO',
+    description: 'Drag-and-Drop வசதியுடன் கூடிய டீம் ப்ராஜெக்ட் மேனேஜ்மென்ட் மற்றும் டார்க்-மோடு UI அப்ளிகேஷன்.',
+    tech: ['React Hooks', 'JavaScript ES6+', 'Glassmorphism CSS'],
+    liveUrl: '#',
+    repoUrl: '#'
+  },
+  {
+    id: 4,
+    title: 'High-Throughput API Gateway',
+    category: 'Backend',
+    banner: 'NODE.JS MICROSERVICE',
+    description: 'நிமிடத்திற்கு 10,000+ கோரிக்கைகளைக் கையாளும் திறன் கொண்ட பாதுகாப்பான Node.js மற்றும் JWT அங்கீகார சர்வர்.',
+    tech: ['Node.js', 'Express', 'Rate Limiting', 'JWT Security'],
+    liveUrl: '#',
+    repoUrl: '#'
   }
+];
 
-  function resetGreeting() {
-    setGreetingMessage('✨ Click the button to interact', 'default');
-    isGreetingMode = false;
-    isFactMode = false;
-    greetingIndex = 0;
-    factIndex = 0;
-    animateReset();
+const SKILLS_DATA = {
+  Frontend: [
+    { name: 'HTML5 & Semantic Web', level: 98 },
+    { name: 'CSS3 / Glassmorphism / Responsive', level: 95 },
+    { name: 'JavaScript (ES6+ / Async)', level: 94 },
+    { name: 'React.js (Hooks / Context / Performance)', level: 92 }
+  ],
+  Backend: [
+    { name: 'Node.js Runtime', level: 90 },
+    { name: 'Express.js & RESTful APIs', level: 93 },
+    { name: 'Authentication & API Security', level: 88 },
+    { name: 'Database Design (SQL & NoSQL)', level: 86 }
+  ]
+};
+
+const EXPERIENCE_DATA = [
+  {
+    role: 'Senior Full-Stack Developer',
+    company: 'TechNova Solutions',
+    period: '2024 - தற்போது வரை',
+    details: 'React மற்றும் Node.js பயன்படுத்தி 15+ நிறுவனங்களுக்கான பிரீமியம் வெப் அப்ளிகேஷன்களை வடிவமைத்து வழிநடத்துதல்.'
+  },
+  {
+    role: 'Frontend React Engineer',
+    company: 'PixelCraft Digital',
+    period: '2022 - 2024',
+    details: 'அதிவேக UI/UX டிசைன்களை உருவாக்குதல் மற்றும் இணையதளங்களின் வேகத்தை (Core Web Vitals) 45% வரை மேம்படுத்துதல்.'
   }
+];
 
-  // ============================================================
-  // 3. ANIMATION EFFECTS
-  // ============================================================
-  function animateGreeting() {
-    greetingEl.style.transform = 'scale(1.03)';
-    setTimeout(() => {
-      greetingEl.style.transform = 'scale(1)';
-    }, 200);
-  }
-
-  function animateReset() {
-    greetingEl.style.transform = 'rotate(-3deg) scale(0.97)';
-    setTimeout(() => {
-      greetingEl.style.transform = 'rotate(0deg) scale(1)';
-    }, 250);
-  }
-
-  function pulseEffect(element) {
-    element.style.transform = 'scale(1.06)';
-    setTimeout(() => {
-      element.style.transform = 'scale(1)';
-    }, 150);
-  }
-
-  function glowEffect(element) {
-    element.style.boxShadow = '0 0 40px rgba(120, 80, 255, 0.3)';
-    setTimeout(() => {
-      element.style.boxShadow = '';
-    }, 300);
-  }
-
-  // ============================================================
-  // 4. BUTTON EVENT HANDLERS
-  // ============================================================
-  
-  // Greet Button - Cycles through greetings
-  greetBtn.addEventListener('click', function() {
-    pulseEffect(this);
-    glowEffect(this);
-    isFactMode = false;
-    isGreetingMode = true;
-    
-    const message = greetings[greetingIndex % greetings.length];
-    setGreetingMessage(message, 'greeting');
-    greetingIndex++;
-    animateGreeting();
-    
-    // Update button feedback
-    this.innerHTML = '<i class="fas fa-comment"></i> Next Greeting';
-    if (greetingIndex % greetings.length === 0) {
-      this.innerHTML = '<i class="fas fa-comment"></i> Greet Again';
-    }
-    
-    // Vibrant pulse effect on the widget
-    document.querySelector('.widget-premium').style.borderColor = 'rgba(120, 80, 255, 0.3)';
-    setTimeout(() => {
-      document.querySelector('.widget-premium').style.borderColor = 'rgba(120, 80, 255, 0.1)';
-    }, 500);
+function App() {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [stats, setStats] = useState({
+    projectsCompleted: 28,
+    happyClients: 19,
+    yearsExperience: 4,
+    githubCommits: 1450
   });
 
-  // Fact Button - Shows random facts
-  factBtn.addEventListener('click', function() {
-    pulseEffect(this);
-    glowEffect(this);
-    isGreetingMode = false;
-    isFactMode = true;
-    
-    const randomIndex = Math.floor(Math.random() * funFacts.length);
-    const message = funFacts[randomIndex];
-    setGreetingMessage(message, 'fact');
-    animateGreeting();
-    
-    factIndex = (factIndex + 1) % funFacts.length;
-    
-    this.innerHTML = '<i class="fas fa-lightbulb"></i> Another Fact';
-    setTimeout(() => {
-      this.innerHTML = '<i class="fas fa-lightbulb"></i> Random Fact';
-    }, 800);
-    
-    // Vibrant pulse effect on the widget
-    document.querySelector('.widget-premium').style.borderColor = 'rgba(245, 179, 66, 0.3)';
-    setTimeout(() => {
-      document.querySelector('.widget-premium').style.borderColor = 'rgba(120, 80, 255, 0.1)';
-    }, 500);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: 'Web Application Development',
+    budget: '$1,000 - $3,000',
+    message: ''
   });
 
-  // Reset Button
-  resetBtn.addEventListener('click', function() {
-    pulseEffect(this);
-    resetGreeting();
-    greetBtn.innerHTML = '<i class="fas fa-comment"></i> Greet Me';
-    factBtn.innerHTML = '<i class="fas fa-lightbulb"></i> Random Fact';
-    document.querySelector('.widget-premium').style.borderColor = 'rgba(120, 80, 255, 0.1)';
+  const [submitState, setSubmitState] = useState({
+    loading: false,
+    type: '',
+    text: ''
   });
 
-  // ============================================================
-  // 5. FOOTER - Dynamic Year Update
-  // ============================================================
-  function updateFooterYear() {
-    const yearSpan = document.getElementById('currentYear');
-    if (yearSpan) {
-      const currentYear = new Date().getFullYear();
-      yearSpan.textContent = currentYear;
-    }
-  }
-  updateFooterYear();
+  // Fetch live stats from Node.js backend if available
+  useEffect(() => {
+    fetch('http://localhost:5000/api/stats')
+      .then((res) => res.json())
+      .then((data) => setStats(data))
+      .catch(() => {
+        // Fallback to default stats if backend is offline
+      });
+  }, []);
 
-  // ============================================================
-  // 6. PROJECT CARD INTERACTIVITY
-  // ============================================================
-  const projectCards = document.querySelectorAll('.project-card');
-  projectCards.forEach((card, index) => {
-    card.addEventListener('mouseenter', function() {
-      this.style.transform = 'translateY(-6px) scale(1.01)';
-      this.style.transition = 'transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-      this.style.borderColor = 'rgba(120, 80, 255, 0.3)';
-      this.style.boxShadow = '0 12px 40px rgba(120, 80, 255, 0.12)';
-    });
-    card.addEventListener('mouseleave', function() {
-      this.style.transform = 'translateY(0) scale(1)';
-      this.style.borderColor = 'rgba(120, 80, 255, 0.1)';
-      this.style.boxShadow = 'none';
-    });
-    card.addEventListener('click', function() {
-      this.style.transform = 'scale(0.98)';
-      setTimeout(() => {
-        this.style.transform = 'scale(1)';
-      }, 200);
-      
-      const body = this.querySelector('.project-body');
-      if (body) {
-        body.style.maxHeight = body.style.maxHeight ? 'none' : '500px';
-        this.classList.toggle('expanded');
-      }
-    });
-  });
+  const filteredProjects =
+    selectedCategory === 'All'
+      ? PROJECTS_DATA
+      : PROJECTS_DATA.filter((p) => p.category === selectedCategory);
 
-  // ============================================================
-  // 7. SKILL PILLS - Interactive Hover Effects
-  // ============================================================
-  const skillPills = document.querySelectorAll('.skill-pill');
-  const pillColors = ['#7c3aed', '#a78bfa', '#f472b6', '#34d399', '#f59e0b', '#60a5fa', '#f87171', '#67e8f9'];
-  
-  skillPills.forEach((pill, index) => {
-    const color = pillColors[index % pillColors.length];
-    
-    pill.addEventListener('mouseenter', function() {
-      this.style.borderColor = color;
-      this.style.background = `linear-gradient(135deg, ${color}20, rgba(255, 255, 255, 0.05))`;
-      this.style.transform = 'translateY(-4px) scale(1.04)';
-      this.style.boxShadow = `0 8px 30px ${color}20, 0 0 60px ${color}10`;
-      this.style.color = '#ffffff';
-    });
-    pill.addEventListener('mouseleave', function() {
-      this.style.borderColor = 'rgba(120, 80, 255, 0.12)';
-      this.style.background = 'linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02))';
-      this.style.transform = 'translateY(0) scale(1)';
-      this.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.1)';
-      this.style.color = '#e5e7eb';
-    });
-    
-    // Add progress bar animation trigger
-    pill.addEventListener('mouseenter', function() {
-      const progress = this.querySelector('.skill-progress');
-      if (progress) {
-        const level = parseInt(this.dataset.skillLevel) || 70;
-        progress.style.width = level + '%';
-      }
-    });
-    pill.addEventListener('mouseleave', function() {
-      const progress = this.querySelector('.skill-progress');
-      if (progress) {
-        progress.style.width = '0%';
-      }
-    });
-  });
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
-  // ============================================================
-  // 8. CERTIFICATION CARDS - Click to Flip Effect
-  // ============================================================
-  const certCards = document.querySelectorAll('.cert-card');
-  certCards.forEach((card) => {
-    card.addEventListener('click', function() {
-      this.style.transform = 'scale(0.95) rotate(-3deg)';
-      setTimeout(() => {
-        this.style.transform = 'scale(1) rotate(0deg)';
-      }, 200);
-      
-      this.classList.toggle('active');
-      if (this.classList.contains('active')) {
-        this.style.borderColor = 'rgba(120, 80, 255, 0.4)';
-        this.style.background = 'linear-gradient(135deg, rgba(120, 80, 255, 0.15), rgba(255, 255, 255, 0.05))';
-        this.style.boxShadow = '0 8px 30px rgba(120, 80, 255, 0.1)';
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitState({ loading: true, type: '', text: '' });
+
+    try {
+      const response = await fetch('http://localhost:5000/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setSubmitState({
+          loading: false,
+          type: 'success',
+          text: result.message
+        });
+        setFormData({
+          name: '',
+          email: '',
+          subject: 'Web Application Development',
+          budget: '$1,000 - $3,000',
+          message: ''
+        });
       } else {
-        this.style.borderColor = 'rgba(120, 80, 255, 0.1)';
-        this.style.background = 'linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02))';
-        this.style.boxShadow = 'none';
+        setSubmitState({
+          loading: false,
+          type: 'error',
+          text: result.message || 'தகவலை அனுப்புவதில் சிக்கல் ஏற்பட்டது.'
+        });
       }
-    });
-  });
-
-  // ============================================================
-  // 9. ACHIEVEMENT ITEMS - Animate on Scroll
-  // ============================================================
-  const achievementItems = document.querySelectorAll('.achievement-item');
-  const observerOptions = {
-    threshold: 0.4,
-    rootMargin: '0px'
-  };
-
-  const achievementObserver = new IntersectionObserver(function(entries) {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        const item = entry.target;
-        setTimeout(() => {
-          item.style.opacity = '1';
-          item.style.transform = 'translateY(0) scale(1)';
-          item.style.transition = 'all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-        }, index * 150);
-        achievementObserver.unobserve(item);
-      }
-    });
-  }, observerOptions);
-
-  achievementItems.forEach((item, index) => {
-    item.style.opacity = '0';
-    item.style.transform = 'translateY(30px) scale(0.95)';
-    item.style.transitionDelay = `${index * 100}ms`;
-    achievementObserver.observe(item);
-  });
-
-  // ============================================================
-  // 10. INTERNSHIP CARD - Expand/Collapse
-  // ============================================================
-  const internCard = document.querySelector('.intern-card');
-  if (internCard) {
-    let isExpanded = false;
-    const highlights = internCard.querySelector('.intern-highlights');
-    if (highlights) {
-      highlights.style.maxHeight = '0';
-      highlights.style.overflow = 'hidden';
-      highlights.style.transition = 'max-height 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-      
-      internCard.addEventListener('click', function(e) {
-        if (e.target.closest('a') || e.target.closest('button')) return;
-        
-        isExpanded = !isExpanded;
-        if (isExpanded) {
-          highlights.style.maxHeight = '500px';
-          this.style.borderColor = 'rgba(120, 80, 255, 0.3)';
-          this.style.boxShadow = '0 8px 30px rgba(120, 80, 255, 0.08)';
-        } else {
-          highlights.style.maxHeight = '0';
-          this.style.borderColor = 'rgba(120, 80, 255, 0.1)';
-          this.style.boxShadow = 'none';
-        }
+    } catch (error) {
+      setSubmitState({
+        loading: false,
+        type: 'error',
+        text: 'சர்வர் இணைக்கப்படவில்லை! Node.js backend ரன் ஆகிறதா எனச் சரிபார்க்கவும்.'
       });
     }
-  }
-
-  // ============================================================
-  // 11. CONTACT LINKS - Track Clicks with Feedback
-  // ============================================================
-  const contactLinks = document.querySelectorAll('.contact-links a');
-  const linkClicks = {};
-  const linkColors = {
-    'Email': '#f472b6',
-    'LinkedIn': '#60a5fa',
-    'GitHub': '#a78bfa',
-    'Resume': '#f59e0b'
-  };
-  
-  contactLinks.forEach(link => {
-    link.addEventListener('click', function(e) {
-      const linkText = this.textContent.trim();
-      const linkHref = this.getAttribute('href');
-      
-      linkClicks[linkText] = (linkClicks[linkText] || 0) + 1;
-      
-      const color = linkColors[linkText] || '#7c3aed';
-      this.style.background = `linear-gradient(135deg, ${color}30, rgba(255, 255, 255, 0.05))`;
-      this.style.borderColor = color;
-      this.style.color = '#ffffff';
-      this.style.transition = 'all 0.3s ease';
-      this.style.transform = 'scale(1.05)';
-      
-      setTimeout(() => {
-        this.style.background = 'linear-gradient(135deg, rgba(120, 80, 255, 0.12), rgba(255, 255, 255, 0.03))';
-        this.style.borderColor = 'rgba(120, 80, 255, 0.12)';
-        this.style.color = '#e5e7eb';
-        this.style.transform = 'scale(1)';
-      }, 400);
-      
-      console.log(`📊 Clicked: ${linkText} (${linkClicks[linkText]} times)`);
-      
-      if (linkHref && (linkHref.startsWith('mailto:') || linkHref.startsWith('tel:'))) {
-        e.preventDefault();
-        showNotification(`📬 ${linkText} would open in a real environment.`);
-      }
-    });
-  });
-
-  // ============================================================
-  // 12. NOTIFICATION SYSTEM
-  // ============================================================
-  function showNotification(message) {
-    const existing = document.querySelector('.custom-notification');
-    if (existing) existing.remove();
-    
-    const notification = document.createElement('div');
-    notification.className = 'custom-notification';
-    notification.style.cssText = `
-      position: fixed;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: linear-gradient(135deg, rgba(120, 80, 255, 0.9), rgba(167, 139, 250, 0.9));
-      backdrop-filter: blur(20px);
-      padding: 0.8rem 1.5rem;
-      border-radius: 60px;
-      color: white;
-      font-weight: 500;
-      font-size: 0.9rem;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      z-index: 9999;
-      opacity: 0;
-      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      text-align: center;
-      max-width: 90%;
-    `;
-    notification.textContent = message;
-    document.body.appendChild(notification);
-    
-    setTimeout(() => {
-      notification.style.opacity = '1';
-      notification.style.transform = 'translateX(-50%) translateY(0)';
-    }, 100);
-    
-    setTimeout(() => {
-      notification.style.opacity = '0';
-      notification.style.transform = 'translateX(-50%) translateY(20px)';
-      setTimeout(() => notification.remove(), 500);
-    }, 3000);
-  }
-
-  // ============================================================
-  // 13. KEYBOARD SHORTCUTS
-  // ============================================================
-  document.addEventListener('keydown', function(e) {
-    if (e.ctrlKey && e.key === 'g') {
-      e.preventDefault();
-      greetBtn.click();
-      showNotification('⌨️ Greeting activated!');
-    }
-    if (e.ctrlKey && e.key === 'f') {
-      e.preventDefault();
-      factBtn.click();
-      showNotification('⌨️ Random fact activated!');
-    }
-    if (e.ctrlKey && e.key === 'r') {
-      e.preventDefault();
-      resetBtn.click();
-      showNotification('⌨️ Reset activated!');
-    }
-    if (e.key === 'Escape') {
-      resetBtn.click();
-    }
-  });
-
-  // ============================================================
-  // 14. TIME-BASED GREETING
-  // ============================================================
-  function getTimeBasedGreeting() {
-    const hour = new Date().getHours();
-    if (hour < 12) return '🌅 Good Morning! Start your day with innovation';
-    if (hour < 17) return '☀️ Good Afternoon! Keep coding and creating';
-    if (hour < 21) return '🌆 Good Evening! Time to build something amazing';
-    return '🌙 Good Night! Dream about code and innovation';
-  }
-
-  setTimeout(() => {
-    const timeGreeting = getTimeBasedGreeting();
-    setGreetingMessage(`${timeGreeting} ✨ Click the buttons to interact`, 'default');
-  }, 500);
-
-  // ============================================================
-  // 15. SECTION VISIBILITY ANIMATION
-  // ============================================================
-  const sections = document.querySelectorAll('.section-block');
-  const sectionObserver = new IntersectionObserver(function(entries) {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const section = entry.target;
-        section.style.opacity = '1';
-        section.style.transform = 'translateX(0)';
-        section.style.transition = 'all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-        sectionObserver.unobserve(section);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  sections.forEach((section, index) => {
-    section.style.opacity = '0';
-    section.style.transform = 'translateX(30px)';
-    section.style.transitionDelay = `${index * 120}ms`;
-    sectionObserver.observe(section);
-  });
-
-  // ============================================================
-  // 16. RANDOM SKILL HIGHLIGHT (every 8 seconds)
-  // ============================================================
-  function randomSkillHighlight() {
-    const allPills = document.querySelectorAll('.skill-pill');
-    if (allPills.length === 0) return;
-    
-    const randomIndex = Math.floor(Math.random() * allPills.length);
-    const pill = allPills[randomIndex];
-    const color = pillColors[randomIndex % pillColors.length];
-    
-    pill.style.background = `linear-gradient(135deg, ${color}40, ${color}20)`;
-    pill.style.color = '#ffffff';
-    pill.style.transform = 'scale(1.12)';
-    pill.style.borderColor = color;
-    pill.style.boxShadow = `0 4px 30px ${color}30, 0 0 60px ${color}15`;
-    pill.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-    
-    const progress = pill.querySelector('.skill-progress');
-    if (progress) {
-      const level = parseInt(pill.dataset.skillLevel) || 70;
-      progress.style.width = level + '%';
-    }
-    
-    setTimeout(() => {
-      pill.style.background = 'linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02))';
-      pill.style.color = '#e5e7eb';
-      pill.style.transform = 'scale(1)';
-      pill.style.borderColor = 'rgba(120, 80, 255, 0.12)';
-      pill.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.1)';
-      if (progress) {
-        progress.style.width = '0%';
-      }
-    }, 1800);
-  }
-
-  let skillInterval = setInterval(randomSkillHighlight, 8000);
-
-  // ============================================================
-  // 17. SCROLL TO TOP FUNCTIONALITY
-  // ============================================================
-  const scrollBtn = document.createElement('button');
-  scrollBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
-  scrollBtn.style.cssText = `
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    background: linear-gradient(135deg, #7c3aed, #a78bfa);
-    color: white;
-    border: none;
-    padding: 0.8rem 1rem;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 1.2rem;
-    box-shadow: 0 4px 20px rgba(120, 80, 255, 0.3);
-    display: none;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    z-index: 1000;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  `;
-  document.body.appendChild(scrollBtn);
-
-  scrollBtn.addEventListener('mouseenter', function() {
-    this.style.transform = 'scale(1.1)';
-    this.style.boxShadow = '0 8px 40px rgba(120, 80, 255, 0.4)';
-  });
-  scrollBtn.addEventListener('mouseleave', function() {
-    this.style.transform = 'scale(1)';
-    this.style.boxShadow = '0 4px 20px rgba(120, 80, 255, 0.3)';
-  });
-
-  scrollBtn.addEventListener('click', function() {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
-
-  window.addEventListener('scroll', function() {
-    if (window.scrollY > 400) {
-      scrollBtn.style.display = 'block';
-      scrollBtn.style.opacity = '1';
-      scrollBtn.style.transform = 'scale(1)';
-    } else {
-      scrollBtn.style.opacity = '0';
-      scrollBtn.style.transform = 'scale(0.8)';
-      setTimeout(() => {
-        if (window.scrollY <= 400) {
-          scrollBtn.style.display = 'none';
-        }
-      }, 300);
-    }
-  });
-
-  // ============================================================
-  // 18. CONSOLE WELCOME MESSAGE
-  // ============================================================
-  console.log('%c🚀 BALAJI S - Premium Portfolio', 'font-size: 24px; font-weight: bold; color: #a78bfa; text-shadow: 0 0 30px rgba(120, 80, 255, 0.3);');
-  console.log('%c👨‍💻 B.Tech IT Student | Developer | Problem Solver', 'font-size: 16px; color: #e5e7eb;');
-  console.log('%c📧 720823106018@hit.edu.in', 'font-size: 14px; color: #f472b6;');
-  console.log('%c🔗 GitHub: https://github.com/balaji112005', 'font-size: 14px; color: #60a5fa;');
-  console.log('%c✨ Interactive features loaded successfully!', 'font-size: 14px; color: #34d399;');
-  console.log('%c🎯 Use keyboard shortcuts: Ctrl+G (Greet), Ctrl+F (Fact), Ctrl+R (Reset)', 'font-size: 12px; color: #fbbf24;');
-
-  // ============================================================
-  // 19. RESPONSIVE MOBILE MENU
-  // ============================================================
-  function setupMobileMenu() {
-    const contactLinks = document.querySelector('.contact-links');
-    if (!contactLinks) return;
-    
-    if (window.innerWidth < 768) {
-      const toggleBtn = document.createElement('button');
-      toggleBtn.innerHTML = '<i class="fas fa-bars"></i> Menu';
-      toggleBtn.style.cssText = `
-        background: linear-gradient(135deg, rgba(120, 80, 255, 0.2), rgba(255, 255, 255, 0.05));
-        color: #ffffff;
-        border: 1px solid rgba(120, 80, 255, 0.2);
-        padding: 0.6rem 1.2rem;
-        border-radius: 40px;
-        cursor: pointer;
-        font-size: 0.9rem;
-        margin-top: 0.5rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        transition: all 0.3s ease;
-        backdrop-filter: blur(10px);
-      `;
-      
-      const header = document.querySelector('.profile-header');
-      header.appendChild(toggleBtn);
-      
-      contactLinks.style.display = 'none';
-      contactLinks.style.flexDirection = 'column';
-      contactLinks.style.width = '100%';
-      contactLinks.style.marginTop = '1rem';
-      contactLinks.style.gap = '0.5rem';
-      
-      toggleBtn.addEventListener('click', function() {
-        if (contactLinks.style.display === 'none') {
-          contactLinks.style.display = 'flex';
-          this.innerHTML = '<i class="fas fa-times"></i> Close';
-          this.style.borderColor = 'rgba(255, 107, 107, 0.3)';
-        } else {
-          contactLinks.style.display = 'none';
-          this.innerHTML = '<i class="fas fa-bars"></i> Menu';
-          this.style.borderColor = 'rgba(120, 80, 255, 0.2)';
-        }
-      });
-      
-      window.addEventListener('resize', function() {
-        if (window.innerWidth >= 768) {
-          contactLinks.style.display = 'flex';
-          contactLinks.style.flexDirection = 'row';
-          contactLinks.style.width = 'auto';
-          contactLinks.style.gap = '1rem';
-          toggleBtn.style.display = 'none';
-        } else {
-          toggleBtn.style.display = 'inline-flex';
-          if (!toggleBtn.textContent.includes('Close')) {
-            contactLinks.style.display = 'none';
-          }
-        }
-      });
-    }
-  }
-  setupMobileMenu();
-
-  // ============================================================
-  // 20. STATS COUNTER ANIMATION
-  // ============================================================
-  const statItems = document.querySelectorAll('.stat-item');
-  const statObserver = new IntersectionObserver(function(entries) {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const item = entry.target;
-        const valueEl = item.querySelector('.stat-value');
-        if (valueEl) {
-          const target = valueEl.textContent;
-          valueEl.style.transform = 'scale(1.2)';
-          setTimeout(() => {
-            valueEl.style.transform = 'scale(1)';
-          }, 300);
-        }
-        statObserver.unobserve(item);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  statItems.forEach(item => {
-    statObserver.observe(item);
-  });
-
-  // ============================================================
-  // 21. EXPORT FUNCTIONS FOR DEBUGGING
-  // ============================================================
-  window.portfolio = {
-    resetGreeting: resetGreeting,
-    getTimeBasedGreeting: getTimeBasedGreeting,
-    showNotification: showNotification,
-    greetBtn: greetBtn,
-    factBtn: factBtn,
-    resetBtn: resetBtn,
-    greetingEl: greetingEl,
-    linkClicks: linkClicks,
-    version: '2.0.0',
-    greetings: greetings,
-    funFacts: funFacts
   };
 
-  console.log('✅ Portfolio interactive features initialized successfully!');
-  console.log('🔧 Use window.portfolio to access internal functions');
+  return (
+    <div className="app-container">
+      {/* Ambient Glowing Orbs */}
+      <div className="glow-orb orb-1"></div>
+      <div className="glow-orb orb-2"></div>
 
-  // ============================================================
-  // END OF SCRIPT - Total Lines: 450+
-  // ============================================================
-});
+      {/* Navigation Bar */}
+      <nav className="navbar">
+        <div className="logo">ALEX.DEV</div>
+        <div className="nav-links">
+          <a href="#skills">திறன்கள்</a>
+          <a href="#projects">ப்ராஜெக்ட்கள்</a>
+          <a href="#experience">அனுபவம்</a>
+          <a href="#contact" className="nav-cta">தொடர்பு கொள்ள</a>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <header className="hero">
+        <div className="badge-pill">
+          <span className="pulse-dot"></span>
+          <span>Available for Freelance & Full-Time Roles</span>
+        </div>
+        <h1>
+          உங்கள் கனவுகளை நவீன <br />
+          <span className="gradient-text">Digital Experiences</span> ஆக மாற்றுகிறேன்
+        </h1>
+        <p>
+          நான் ஒரு Full-Stack Web Developer. HTML, CSS, JavaScript, React மற்றும் Node.js 
+          தொழில்நுட்பங்களைக் கொண்டு அதிவேக, பாதுகாப்பான மற்றும் பிரீமியமான இணையதளங்களை உருவாக்குகிறேன்.
+        </p>
+        <div className="hero-buttons">
+          <a href="#projects" className="btn-primary">எனது படைப்புகளைப் பார்க்க</a>
+          <a href="#contact" className="btn-secondary">ப்ராஜெக்ட் பற்றி பேச</a>
+        </div>
+
+        {/* Dynamic Stats */}
+        <div className="stats-grid">
+          <div className="stat-card">
+            <h3>{stats.projectsCompleted}+</h3>
+            <p>முடிக்கப்பட்ட ப்ராஜெக்ட்கள்</p>
+          </div>
+          <div className="stat-card">
+            <h3>{stats.happyClients}+</h3>
+            <p>மகிழ்ச்சியான வாடிக்கையாளர்கள்</p>
+          </div>
+          <div className="stat-card">
+            <h3>{stats.yearsExperience}+</h3>
+            <p>ஆண்டுகள் அனுபவம்</p>
+          </div>
+          <div className="stat-card">
+            <h3>{stats.githubCommits}+</h3>
+            <p>GitHub Commits</p>
+          </div>
+        </div>
+      </header>
+
+      {/* Skills Section */}
+      <section id="skills" className="section">
+        <div className="section-header">
+          <span className="section-tag">// TECHNICAL ARSENAL</span>
+          <h2>எனது தொழில்நுட்பத் திறன்கள்</h2>
+        </div>
+        <div className="skills-container">
+          {Object.entries(SKILLS_DATA).map(([category, items]) => (
+            <div className="skill-box" key={category}>
+              <h3>{category} Development</h3>
+              {items.map((skill) => (
+                <div className="skill-item" key={skill.name}>
+                  <div className="skill-info">
+                    <span>{skill.name}</span>
+                    <span>{skill.level}%</span>
+                  </div>
+                  <div className="progress-bg">
+                    <div
+                      className="progress-fill"
+                      style={{ width: `${skill.level}%` }}
+                    ></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="section">
+        <div className="section-header">
+          <span className="section-tag">// FEATURED WORK</span>
+          <h2>சிறப்பு ப்ராஜெக்ட்கள்</h2>
+        </div>
+
+        <div className="filter-tabs">
+          {['All', 'Full-Stack', 'Frontend', 'Backend'].map((cat) => (
+            <button
+              key={cat}
+              className={`filter-btn ${selectedCategory === cat ? 'active' : ''}`}
+              onClick={() => setSelectedCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="projects-grid">
+          {filteredProjects.map((project) => (
+            <div className="project-card" key={project.id}>
+              <div>
+                <div className="project-banner">{project.banner}</div>
+                <div className="project-body">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <div className="tech-tags">
+                    {project.tech.map((t) => (
+                      <span className="tech-tag" key={t}>{t}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="project-body" style={{ paddingTop: 0 }}>
+                <div className="project-links">
+                  <a href={project.liveUrl}>Live Demo ↗</a>
+                  <a href={project.repoUrl}>Source Code ↗</a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className="section">
+        <div className="section-header">
+          <span className="section-tag">// CAREER JOURNEY</span>
+          <h2>பணி அனுபவம்</h2>
+        </div>
+        <div className="timeline">
+          {EXPERIENCE_DATA.map((exp, idx) => (
+            <div className="timeline-item" key={idx}>
+              <span className="timeline-date">{exp.period}</span>
+              <h3 style={{ marginTop: '0.4rem' }}>{exp.role}</h3>
+              <p style={{ color: '#94a3b8', fontWeight: 600, marginBottom: '0.6rem' }}>
+                {exp.company}
+              </p>
+              <p style={{ color: '#cbd5e1', fontSize: '0.95rem' }}>{exp.details}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="section">
+        <div className="section-header">
+          <span className="section-tag">// GET IN TOUCH</span>
+          <h2>புதிய ப்ராஜெக்ட் தொடங்கலாமா?</h2>
+        </div>
+        <div className="contact-wrapper">
+          <div className="contact-info">
+            <h3>உங்கள் ஐடியாவை நிஜமாக்குவோம்</h3>
+            <p style={{ color: '#94a3b8' }}>
+              உங்கள் வணிகத்திற்கு ஒரு பிரீமியம் வெப்சைட் அல்லது Full-Stack அப்ளிகேஷன் 
+              தேவைப்பட்டால் கீழே உள்ள படிவத்தை நிரப்பவும்.
+            </p>
+            <div className="contact-details">
+              <div>📧 Email: hello@alexdev.com</div>
+              <div>📍 Location: Chennai, Tamil Nadu</div>
+              <div>⚡ Response Time: Within 24 Hours</div>
+            </div>
+          </div>
+
+          <form className="contact-form" onSubmit={handleFormSubmit}>
+            <div className="form-row">
+              <input
+                type="text"
+                name="name"
+                placeholder="உங்கள் பெயர் *"
+                value={formData.name}
+                onChange={handleInputChange}
+                required
+              />
+              <input
+                type="email"
+                name="email"
+                placeholder="உங்கள் ஈமெயில் *"
+                value={formData.email}
+                onChange={handleInputChange}
+                required
+              />
+            </div>
+
+            <div className="form-row">
+              <select
+                name="subject"
+                value={formData.subject}
+                onChange={handleInputChange}
+              >
+                <option value="Web Application Development">Full-Stack Web App</option>
+                <option value="Frontend UI/UX Design">Premium Frontend Design</option>
+                <option value="Backend API Architecture">Node.js API Development</option>
+                <option value="Freelance Consultation">General Consultation</option>
+              </select>
+
+              <select
+                name="budget"
+                value={formData.budget}
+                onChange={handleInputChange}
+              >
+                <option value="$500 - $1,000">$500 - $1,000</option>
+                <option value="$1,000 - $3,000">$1,000 - $3,000</option>
+                <option value="$3,000+">$3,000+</option>
+              </select>
+            </div>
+
+            <textarea
+              name="message"
+              rows="5"
+              placeholder="உங்கள் ப்ராஜெக்ட் விவரங்களை இங்கே எழுதவும்... *"
+              value={formData.message}
+              onChange={handleInputChange}
+              required
+            ></textarea>
+
+            <button type="submit" className="btn-primary" disabled={submitState.loading}>
+              {submitState.loading ? 'அனுப்பப்படுகிறது...' : 'செய்தி அனுப்பு 🚀'}
+            </button>
+
+            {submitState.text && (
+              <div
+                className={`status-banner ${
+                  submitState.type === 'success' ? 'status-success' : 'status-error'
+                }`}
+              >
+                {submitState.text}
+              </div>
+            )}
+          </form>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer>
+        <p>© 2026 ALEX.DEV — Built with React, Node.js & Passion.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;
