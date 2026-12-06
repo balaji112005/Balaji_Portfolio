@@ -277,13 +277,21 @@ nav {
     animation: float 5s ease-in-out infinite;
 }
 
+/* AI WEB SOFTWARE - TOP RIGHT */
 .tag-one {
-    top: 35px;
-    right: 0;
+    position: absolute;
+    top: 30px;
+    left: calc(50% + 35px);
+    right: auto;
+    z-index: 5;
 }
+
+/* CODE CREATE - BOTTOM LEFT */
 .tag-two {
-    bottom: -25px;
-    left: -10px;
+    position: absolute;
+    bottom: 30px;
+    left: calc(50% - 190px);
+    z-index: 5;
     animation-delay: -2s;
 }
 
