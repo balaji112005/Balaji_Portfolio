@@ -1,4 +1,5 @@
-
+// Enable animations only when JavaScript is running
+document.documentElement.classList.add("js-enabled");
 // ===================================
 // BALAJI S - PORTFOLIO JAVASCRIPT
 // ===================================
