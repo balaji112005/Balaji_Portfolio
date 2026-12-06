@@ -281,7 +281,7 @@ nav {
 .tag-one {
     position: absolute;
     top: 30px;
-    left: calc(50% + 35px);
+    left: 0;
     right: auto;
     z-index: 5;
 }
