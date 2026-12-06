@@ -279,12 +279,11 @@ nav {
 
 /* AI WEB SOFTWARE - TOP RIGHT */
 .tag-one {
-    position: absolute;
+     position: absolute;
     top: 30px;
     left: calc(50% - 190px);
-    right: auto;
     z-index: 5;
-   animation-delay: -2s;
+    animation-delay: -2s;
 }
 
 /* CODE CREATE - BOTTOM LEFT */
