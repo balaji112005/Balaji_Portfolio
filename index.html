@@ -1,345 +1,447 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="BALAJI S - B.Tech IT Student Portfolio showcasing skills, projects, and experience." />
-  <title>BALAJI S · Premium Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Balaji S - Final Year B.Tech IT Student and Aspiring Software Developer">
+
+    <title>Balaji S | Developer Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-<div class="container" id="appContainer">
+<!-- NAVBAR -->
+<header>
+    <nav class="container">
+        <a href="#home" class="logo">BALAJI<span>.S</span></a>
 
-  <!-- ========== HEADER ========== -->
-  <header class="profile-header">
-    <div class="name-title">
-      <h1>BALAJI S</h1>
-      <div class="sub">
-        <span><i class="fas fa-graduation-cap"></i> B.Tech Information Technology · 2027</span>
-        <span><i class="fas fa-map-pin"></i> Coimbatore, India</span>
-        <span><i class="fas fa-star" style="color: #fbbf24;"></i> CGPA 7.90</span>
-        <span><i class="fas fa-calendar-alt"></i> 2023 – 2027</span>
-      </div>
-    </div>
-    <div class="contact-links">
-      <a href="mailto:720823106018@hit.edu.in"><i class="fas fa-envelope"></i> Email</a>
-      <a href="#" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-      <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-      <a href="#"><i class="fas fa-phone-alt"></i> +91 7904096100</a>
-      <a href="#"><i class="fas fa-file-pdf"></i> Resume</a>
-    </div>
-  </header>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
 
-  <!-- ========== SUMMARY ========== -->
-  <div class="summary-card">
-    <div class="summary-badge">
-      <span class="badge-glow"><i class="fas fa-user-graduate"></i> Student</span>
-      <span class="badge-glow gold"><i class="fas fa-code"></i> Developer</span>
-      <span class="badge-glow pink"><i class="fas fa-lightbulb"></i> Problem Solver</span>
-      <span class="badge-glow green"><i class="fas fa-rocket"></i> Innovator</span>
-    </div>
-    <p><i class="fas fa-quote-left" style="color: #a78bfa; opacity: 0.5; margin-right: 6px;"></i> Enthusiastic B.Tech IT student with knowledge of programming and problem-solving. Interested in developing reliable software solutions and applying skills to real-world challenges. Seeking opportunities to learn, adapt, and contribute effectively.</p>
-    <div class="summary-tags">
-      <span class="badge-glow"><i class="fas fa-code"></i> Java · Python</span>
-      <span class="badge-glow cyan"><i class="fas fa-database"></i> SQL</span>
-      <span class="badge-glow purple"><i class="fab fa-github"></i> GitHub · VS</span>
-      <span class="badge-glow pink"><i class="fas fa-paint-brush"></i> UI/UX</span>
-    </div>
-  </div>
-
-  <!-- ========== MAIN GRID ========== -->
-  <div class="grid-2col">
-
-    <!-- ===== LEFT COLUMN ===== -->
-    <div>
-
-      <!-- SKILLS -->
-      <section class="section-block">
-        <div class="section-title"><i class="fas fa-cog"></i> Skills & Expertise</div>
-        <div class="skill-category">
-          <h5><i class="fas fa-laptop-code"></i> Programming Languages</h5>
-          <div class="skill-pills">
-            <span class="skill-pill"><i class="fab fa-java"></i> Java</span>
-            <span class="skill-pill"><i class="fab fa-python"></i> Python</span>
-            <span class="skill-pill"><i class="fas fa-code"></i> C</span>
-            <span class="skill-pill"><i class="fab fa-js"></i> JavaScript</span>
-          </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#certifications">Certificates</a>
+            <a href="#contact">Contact</a>
         </div>
-        <div class="skill-category">
-          <h5><i class="fas fa-database"></i> Database & Tools</h5>
-          <div class="skill-pills">
-            <span class="skill-pill"><i class="fas fa-database"></i> SQL</span>
-            <span class="skill-pill"><i class="fas fa-code"></i> Visual Studio</span>
-            <span class="skill-pill"><i class="fab fa-github"></i> GitHub</span>
-            <span class="skill-pill"><i class="fas fa-cloud"></i> VS Code</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h5><i class="fas fa-pen-fancy"></i> Design & Others</h5>
-          <div class="skill-pills">
-            <span class="skill-pill"><i class="fas fa-paint-brush"></i> UI/UX Design</span>
-            <span class="skill-pill"><i class="fas fa-mobile-alt"></i> Responsive Design</span>
-            <span class="skill-pill"><i class="fas fa-users"></i> Team Collaboration</span>
-          </div>
-        </div>
-      </section>
+    </nav>
+</header>
 
-      <!-- EDUCATION -->
-      <section class="section-block">
-        <div class="section-title"><i class="fas fa-university"></i> Education</div>
-        <div class="edu-card">
-          <div class="edu-item">
-            <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
-            <div class="edu-details">
-              <h4>B.Tech in Information Technology</h4>
-              <p class="edu-institute">Hindusthan Institute of Technology, Coimbatore</p>
-              <p class="edu-meta">2023 – 2027 · CGPA: 7.90 (up to VI Semester)</p>
-              <div class="edu-highlights">
-                <span><i class="fas fa-check-circle"></i> Data Structures</span>
-                <span><i class="fas fa-check-circle"></i> Database Systems</span>
-                <span><i class="fas fa-check-circle"></i> Web Technologies</span>
-              </div>
-            </div>
-          </div>
-          <div class="edu-divider"></div>
-          <div class="edu-item">
-            <div class="edu-icon"><i class="fas fa-school"></i></div>
-            <div class="edu-details">
-              <h4>Higher Secondary Certificate (HSC)</h4>
-              <p class="edu-institute">Sri Vijaya Vidyalaya MHSS, Dharmapuri</p>
-              <p class="edu-meta">Percentage: 75%</p>
-            </div>
-          </div>
-        </div>
-      </section>
+<main>
 
-      <!-- CERTIFICATIONS -->
-      <section class="section-block">
-        <div class="section-title"><i class="fas fa-certificate"></i> Certifications</div>
-        <div class="cert-grid">
-          <div class="cert-card">
-            <i class="fas fa-brain"></i>
-            <div>
-              <h4>AI & Customer Engagement</h4>
-              <p>IBM SkillBuild</p>
-            </div>
-          </div>
-          <div class="cert-card">
-            <i class="fas fa-paint-brush"></i>
-            <div>
-              <h4>UI & UX Design</h4>
-              <p>Interactive Design</p>
-            </div>
-          </div>
-          <div class="cert-card">
-            <i class="fas fa-laptop-code"></i>
-            <div>
-              <h4>Web Development</h4>
-              <p>Full Stack Basics</p>
-            </div>
-          </div>
-          <div class="cert-card">
-            <i class="fas fa-rocket"></i>
-            <div>
-              <h4>Learnathon 2024</h4>
-              <p>Tech Workshop</p>
-            </div>
-          </div>
-          <div class="cert-card">
-            <i class="fas fa-cloud"></i>
-            <div>
-              <h4>Cloud Computing</h4>
-              <p>IBM SkillBuild</p>
-            </div>
-          </div>
-          <div class="cert-card">
-            <i class="fas fa-shield-alt"></i>
-            <div>
-              <h4>Cybersecurity Basics</h4>
-              <p>Online Course</p>
-            </div>
-          </div>
-        </div>
-      </section>
+<!-- HOME SECTION -->
+<section class="hero container" id="home">
 
-    </div>
+    <div class="hero-content reveal">
 
-    <!-- ===== RIGHT COLUMN ===== -->
-    <div>
+        <div class="small-title">HELLO WORLD! I'M</div>
 
-      <!-- PROJECTS -->
-      <section class="section-block">
-        <div class="section-title"><i class="fas fa-project-diagram"></i> Featured Project</div>
-        <div class="project-card featured">
-          <div class="project-header">
-            <h4><i class="fas fa-traffic-light"></i> Smart Emergency Aware Traffic Signal Control System</h4>
-            <span class="badge-glow gold">Final Year</span>
-          </div>
-          <div class="project-body">
-            <p>Developed an intelligent traffic management system that prioritizes emergency vehicles by dynamically adjusting signal timings. The system uses real-time data to reduce response time and improve overall traffic efficiency in urban areas.</p>
-            <div class="project-tech">
-              <span><i class="fas fa-microchip"></i> IoT</span>
-              <span><i class="fab fa-python"></i> Python</span>
-              <span><i class="fas fa-chart-line"></i> Simulation</span>
-              <span><i class="fas fa-database"></i> MySQL</span>
-            </div>
-            <div class="project-features">
-              <div><i class="fas fa-check-circle"></i> Emergency vehicle detection</div>
-              <div><i class="fas fa-check-circle"></i> Dynamic signal prioritization</div>
-              <div><i class="fas fa-check-circle"></i> Traffic flow optimization</div>
-              <div><i class="fas fa-check-circle"></i> Real-time response monitoring</div>
-            </div>
-          </div>
+        <h1>Balaji <span class="gradient">S.</span></h1>
+
+        <h2>Aspiring Software Developer</h2>
+
+        <p>
+            I am a final-year B.Tech Information Technology student
+            passionate about software development, programming,
+            artificial intelligence and innovative technologies.
+            I enjoy learning new skills and building solutions
+            for real-world problems.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">Explore Projects ↗</a>
+
+            <button class="btn secondary" onclick="window.print()">
+                Save Resume ↓
+            </button>
         </div>
 
-        <div class="project-card secondary">
-          <div class="project-header">
-            <h4><i class="fas fa-shopping-cart"></i> E-Commerce Platform (Academic)</h4>
-            <span class="badge-glow cyan">Mini Project</span>
-          </div>
-          <div class="project-body">
-            <p>Built a functional e-commerce website with product catalog, shopping cart, and user authentication using HTML, CSS, JavaScript, and Firebase for backend.</p>
-            <div class="project-tech">
-              <span><i class="fab fa-html5"></i> HTML5</span>
-              <span><i class="fab fa-css3-alt"></i> CSS3</span>
-              <span><i class="fab fa-js"></i> JavaScript</span>
-              <span><i class="fas fa-fire"></i> Firebase</span>
-            </div>
-          </div>
+        <div class="availability">
+            <span class="dot"></span>
+            Open to IT opportunities and internships
         </div>
-      </section>
-
-      <!-- INTERNSHIP -->
-      <section class="section-block">
-        <div class="section-title"><i class="fas fa-briefcase"></i> Professional Experience</div>
-        <div class="intern-card">
-          <div class="intern-header">
-            <div>
-              <h4><i class="fas fa-code"></i> Web Development Intern</h4>
-              <p class="intern-meta"><i class="fas fa-calendar-alt"></i> 2024 · Remote</p>
-            </div>
-            <span class="badge-glow green">Completed</span>
-          </div>
-          <div class="intern-body">
-            <p>Assisted in developing and maintaining web applications for clients. Gained practical exposure to frontend and backend technologies, working with a team of developers on real-world projects.</p>
-            <ul class="intern-highlights">
-              <li><i class="fas fa-check"></i> Built responsive UI components</li>
-              <li><i class="fas fa-check"></i> Integrated REST APIs</li>
-              <li><i class="fas fa-check"></i> Debugged and tested applications</li>
-              <li><i class="fas fa-check"></i> Collaborated using Git/GitHub</li>
-            </ul>
-            <div class="intern-tech">
-              <span><i class="fab fa-react"></i> React</span>
-              <span><i class="fab fa-node-js"></i> Node.js</span>
-              <span><i class="fas fa-database"></i> MongoDB</span>
-              <span><i class="fab fa-git-alt"></i> Git</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- INTERACTIVE WIDGET -->
-      <div class="widget-premium">
-        <div class="widget-header">
-          <div>
-            <span class="widget-icon"><i class="fas fa-hand-peace"></i></span>
-            <span style="font-weight: 600; font-size: 1rem; color: #ffffff;">Interactive Zone</span>
-          </div>
-          <div class="widget-badge">
-            <span class="badge-glow pink"><i class="fas fa-bolt"></i> Live</span>
-          </div>
-        </div>
-        <div class="widget-body">
-          <div id="greetingMessage" class="greeting-display">✨ Click the button to interact</div>
-          <div class="widget-actions">
-            <button class="btn-premium" id="greetBtn"><i class="fas fa-comment"></i> Greet Me</button>
-            <button class="btn-premium" id="factBtn"><i class="fas fa-lightbulb"></i> Random Fact</button>
-            <button class="btn-outline" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset</button>
-          </div>
-        </div>
-        <div class="widget-footer">
-          <span><i class="fas fa-phone" style="color: #34d399;"></i> +91 7904096100</span>
-          <span><i class="fas fa-envelope" style="color: #f472b6;"></i> 720823106018@hit.edu.in</span>
-          <span><i class="fas fa-map-marker-alt" style="color: #60a5fa;"></i> Coimbatore</span>
-        </div>
-      </div>
-
-      <!-- ACHIEVEMENTS -->
-      <section class="section-block">
-        <div class="section-title"><i class="fas fa-trophy"></i> Achievements</div>
-        <div class="achievement-grid">
-          <div class="achievement-item">
-            <i class="fas fa-medal"></i>
-            <div>
-              <h4>Learnathon 2024</h4>
-              <p>Participated in tech workshop</p>
-            </div>
-          </div>
-          <div class="achievement-item">
-            <i class="fas fa-award"></i>
-            <div>
-              <h4>IBM SkillBuild</h4>
-              <p>AI & Customer Engagement</p>
-            </div>
-          </div>
-          <div class="achievement-item">
-            <i class="fas fa-star"></i>
-            <div>
-              <h4>Academic Excellence</h4>
-              <p>CGPA 7.90</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
     </div>
-  </div>
 
-  <!-- ========== STATS ========== -->
-  <div class="portfolio-stats">
-    <div class="stat-item">
-      <i class="fas fa-code"></i>
-      <div class="stat-value">3+</div>
-      <div class="stat-label">Projects</div>
-    </div>
-    <div class="stat-item">
-      <i class="fas fa-certificate"></i>
-      <div class="stat-value">6</div>
-      <div class="stat-label">Certifications</div>
-    </div>
-    <div class="stat-item">
-      <i class="fas fa-star"></i>
-      <div class="stat-value">7.90</div>
-      <div class="stat-label">CGPA</div>
-    </div>
-    <div class="stat-item">
-      <i class="fas fa-briefcase"></i>
-      <div class="stat-value">1</div>
-      <div class="stat-label">Internship</div>
-    </div>
-  </div>
+    <!-- PROFILE PHOTO -->
+    <div class="profile-area reveal">
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer-note">
-    <div class="footer-left">
-      <span><i class="fas fa-robot" style="color: #a78bfa;"></i> Built with premium elegance · BALAJI S</span>
+        <div class="orbit"></div>
+        <div class="orbit orbit-two"></div>
+
+        <div class="profile-card">
+
+            <img src="TNPSC.jpg"
+                 alt="Balaji S Profile Photo"
+                 class="profile-photo">
+
+            <h3>Balaji S.</h3>
+
+            <p>B.TECH INFORMATION TECHNOLOGY</p>
+
+        </div>
+
+        <div class="floating-tag tag-one">AI · WEB · SOFTWARE</div>
+        <div class="floating-tag tag-two">{"code": "create"}</div>
+
     </div>
-    <div class="footer-center">
-      <span><i class="fas fa-code" style="color: #f472b6;"></i> HTML · CSS · JavaScript</span>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section id="about">
+<div class="container">
+
+    <div class="section-title reveal">
+        <small>01 / ABOUT ME</small>
+        <h2>About <span class="gradient">Me</span></h2>
+        <p>Get to know my background and career interests.</p>
     </div>
-    <div class="footer-right">
-      <span><i class="fas fa-calendar-alt" style="color: #60a5fa;"></i> <span id="currentYear">2026</span></span>
-      <span><i class="fas fa-heart" style="color: #f87171;"></i> Portfolio</span>
+
+    <div class="about-grid">
+
+        <div class="card reveal">
+            <h3>Who Am I?</h3>
+
+            <p>
+                I am pursuing my final year B.Tech in Information
+                Technology at Hindusthan Institute of Technology.
+                I have knowledge of Python, Java, C and C++.
+                I am interested in software engineering and
+                developing useful technology solutions.
+            </p>
+        </div>
+
+        <div class="card reveal">
+            <h3>Career Objective</h3>
+
+            <p>
+                To begin my career in the IT industry as a software
+                developer, apply my technical knowledge, improve
+                my problem-solving skills and contribute to
+                innovative projects while continuously learning.
+            </p>
+        </div>
+
     </div>
-  </footer>
+
+    <div class="facts reveal">
+        <div class="fact">
+            <small>EDUCATION</small>
+            <strong>B.Tech - IT</strong>
+        </div>
+
+        <div class="fact">
+            <small>GRADUATION</small>
+            <strong>April 2027</strong>
+        </div>
+
+        <div class="fact">
+            <small>LOCATION</small>
+            <strong>Dharmapuri, Tamil Nadu</strong>
+        </div>
+
+        <div class="fact">
+            <small>CAREER INTEREST</small>
+            <strong>Software Development</strong>
+        </div>
+    </div>
 
 </div>
+</section>
+
+
+<!-- SKILLS SECTION -->
+<section id="skills">
+<div class="container">
+
+    <div class="section-title reveal">
+        <small>02 / TECHNICAL SKILLS</small>
+        <h2>My <span class="gradient">Skills</span></h2>
+        <p>Technologies and concepts I have studied and practised.</p>
+    </div>
+
+    <div class="skills-grid">
+
+        <div class="skill reveal">
+            <div class="skill-icon">⌘</div>
+            <h3>Python</h3>
+            <p>Programming fundamentals</p>
+        </div>
+
+        <div class="skill reveal">
+            <div class="skill-icon">☕</div>
+            <h3>Java</h3>
+            <p>Object-oriented programming</p>
+        </div>
+
+        <div class="skill reveal">
+            <div class="skill-icon">C</div>
+            <h3>C / C++</h3>
+            <p>Programming fundamentals</p>
+        </div>
+
+        <div class="skill reveal">
+            <div class="skill-icon">⌁</div>
+            <h3>HTML & CSS</h3>
+            <p>Web development</p>
+        </div>
+
+        <div class="skill reveal">
+            <div class="skill-icon">JS</div>
+            <h3>JavaScript</h3>
+            <p>Web interactivity</p>
+        </div>
+
+        <div class="skill reveal">
+            <div class="skill-icon">◎</div>
+            <h3>Data Structures</h3>
+            <p>Computer science fundamentals</p>
+        </div>
+
+        <div class="skill reveal">
+            <div class="skill-icon">◈</div>
+            <h3>OOP</h3>
+            <p>Object-oriented concepts</p>
+        </div>
+
+        <div class="skill reveal">
+            <div class="skill-icon">⌘</div>
+            <h3>Operating Systems</h3>
+            <p>Core fundamentals</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- PROJECTS SECTION -->
+<section id="projects">
+<div class="container">
+
+    <div class="section-title reveal">
+        <small>03 / MY WORK</small>
+        <h2>My <span class="gradient">Projects</span></h2>
+        <p>Academic projects and innovative ideas.</p>
+    </div>
+
+    <div class="projects-grid">
+
+        <div class="project reveal">
+
+            <div class="project-banner">
+                <span>⌁</span>
+                <small>PROJECT 01</small>
+            </div>
+
+            <div class="project-content">
+
+                <h3>CyberShield AI</h3>
+
+                <p>
+                    AI-powered cyber fraud cash-withdrawal prediction
+                    system. The proposed solution analyses cybercrime
+                    complaint patterns to predict likely cash withdrawal
+                    locations and support proactive intervention.
+                </p>
+
+                <div class="tags">
+                    <span>Python</span>
+                    <span>AI / ML</span>
+                    <span>React</span>
+                    <span>FastAPI</span>
+                    <span>Leaflet Maps</span>
+                </div>
+
+                <p class="project-note">
+                    SIH 26184 | Academic project | In development
+                </p>
+
+            </div>
+        </div>
+
+
+        <div class="project reveal">
+
+            <div class="project-banner purple">
+                <span>⌖</span>
+                <small>PROJECT 02</small>
+            </div>
+
+            <div class="project-content">
+
+                <h3>Smart Emergency-Aware Traffic Signal</h3>
+
+                <p>
+                    A proposed intelligent traffic signal system
+                    that prioritises emergency vehicles using GPS,
+                    IoT and route information to help reduce delays
+                    in reaching hospitals.
+                </p>
+
+                <div class="tags">
+                    <span>IoT</span>
+                    <span>GPS</span>
+                    <span>AI</span>
+                    <span>Web Development</span>
+                </div>
+
+                <p class="project-note">
+                    Academic project concept
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- EDUCATION SECTION -->
+<section id="education">
+<div class="container">
+
+    <div class="section-title reveal">
+        <small>04 / MY JOURNEY</small>
+        <h2>Education & <span class="gradient">Experience</span></h2>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item reveal">
+            <small>EXPECTED APRIL 2027</small>
+
+            <h3>B.Tech Information Technology</h3>
+
+            <p>
+                Hindusthan Institute of Technology<br>
+                Final-year student
+            </p>
+        </div>
+
+        <div class="timeline-item reveal">
+            <small>INTERNSHIP</small>
+
+            <h3>R Tech Solution</h3>
+
+            <p>
+                Internship experience.
+                Add your actual role, dates and responsibilities.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- CERTIFICATIONS SECTION -->
+<section id="certifications">
+<div class="container">
+
+    <div class="section-title reveal">
+        <small>05 / ACHIEVEMENTS</small>
+        <h2>My <span class="gradient">Certifications</span></h2>
+    </div>
+
+    <div class="certificates">
+
+        <div class="card reveal">
+            <h3>AI and Customer Engagement</h3>
+            <p>
+                Alstom – IBM SkillsBuild<br>
+                3-Day Certification Programme
+            </p>
+        </div>
+
+        <div class="card reveal">
+            <h3>C Programming Certificate</h3>
+            <p>
+                Life Skill Based Employment Linked Programme<br>
+                February 2025
+            </p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+<div class="container">
+
+    <div class="contact-box reveal">
+
+        <div>
+
+            <div class="small-title">06 / CONTACT ME</div>
+
+            <h2>
+                Let's Build Something
+                <span class="gradient">Great!</span>
+            </h2>
+
+            <p>
+                I am looking for opportunities to start my career
+                in the IT industry. Let's connect and discuss
+                technology, projects and opportunities.
+            </p>
+
+        </div>
+
+        <div class="contact-links">
+
+            <a href="https://github.com/balaji112005"
+               target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+
+            <a href="https://www.linkedin.com/"
+               target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+            </a>
+
+            <a href="mailto:YOUR_EMAIL@example.com">
+                Email Me ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    <p>
+        © <span id="year"></span> Balaji S.
+        Designed with HTML, CSS & JavaScript.
+    </p>
+    <p>Learning • Building • Growing</p>
+</footer>
+
 
 <script src="script.js"></script>
+
 </body>
 </html>
