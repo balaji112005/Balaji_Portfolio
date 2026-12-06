@@ -243,6 +243,10 @@ nav {
     font-size: 10px;
     letter-spacing: 1px;
     margin-top: 5px;
+    text-align: center;
+    width: 100%;
+    white-space: nowrap;
+}
 }
 
 .orbit {
@@ -279,12 +283,12 @@ nav {
     top: 35px;
     right: 0;
 }
-
 .tag-two {
-    bottom: 40px;
-    left: 0;
+    bottom: -25px;
+    left: -10px;
     animation-delay: -2s;
 }
+
 
 /* COMMON SECTIONS */
 
