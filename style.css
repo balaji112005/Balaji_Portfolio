@@ -281,9 +281,10 @@ nav {
 .tag-one {
     position: absolute;
     top: 30px;
-    left: 0;
+    left: calc(50% - 190px);
     right: auto;
     z-index: 5;
+   animation-delay: -2s;
 }
 
 /* CODE CREATE - BOTTOM LEFT */
