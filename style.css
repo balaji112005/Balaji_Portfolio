@@ -575,17 +575,26 @@ footer {
 }
 
 /* SCROLL REVEAL */
+/* SCROLL REVEAL - SAFE FIX */
 
 .reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Apply hidden state only when JavaScript works */
+
+.js-enabled .reveal {
     opacity: 0;
     transform: translateY(35px);
     transition: opacity .8s ease, transform .8s ease;
 }
 
-.reveal.active {
+.js-enabled .reveal.active {
     opacity: 1;
     transform: translateY(0);
 }
+
 
 /* ANIMATIONS */
 
